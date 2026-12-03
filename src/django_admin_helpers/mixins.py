@@ -34,13 +34,13 @@ class FilesDeleteMixin:
     def delete_model(self, request: HttpRequest, obj: Model) -> None:
         """Delete the file(s) associated with the instance."""
         self._delete_files_from_obj(obj)
-        super().delete_model(request, obj)  # type: ignore[misc]
+        super().delete_model(request, obj)  # ty: ignore[missing-attribute]
 
     def delete_queryset(self, request: HttpRequest, queryset: QuerySet[Model]) -> None:
         """Delete the file(s) associated with the instances in the queryset."""
         for obj in queryset:
             self._delete_files_from_obj(obj)
-        super().delete_queryset(request, queryset)  # type: ignore[misc]
+        super().delete_queryset(request, queryset)  # ty: ignore[missing-attribute]
 
     def _delete_files_from_obj(self, obj: Model) -> None:
         """Delete the file(s) associated with the model instance."""
